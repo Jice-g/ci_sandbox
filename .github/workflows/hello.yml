@@ -1,0 +1,45 @@
+# Workflow name, shown in the Actions tab
+name: Hello CI
+
+# Events that trigger the workflow
+on:
+  push:                 # every push, on any branch
+  workflow_dispatch:    # adds a "Run workflow" button in the Actions tab
+
+jobs:
+  hello:                          # job id (free name, no spaces)
+    name: Say hello               # label shown in the UI
+    runs-on: ubuntu-latest        # GitHub-hosted Linux runner
+
+    steps:
+      # 1. Shell command: print a message
+      - name: Greet
+        run: echo "Hello from GitHub Actions!"
+
+      # 2. Contexts: values provided by GitHub at run time
+      - name: Show context
+        run: |
+          echo "Triggered by (github.actor) : ${{ github.actor }}"
+          echo "Event (github.event_name) : ${{ github.event_name }}"
+          echo "Branch (github.ref_name) : ${{ github.ref_name }}"
+          echo "Commit (github.sha) : ${{ github.sha }}"
+
+      # 3. Before checkout, the runner does not have our code
+      - name: List files before checkout
+        run: ls -la
+
+      # 4. Reusable action: clone the repository on the runner
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      # 5. Now our files are here
+      - name: List files after checkout
+        run: ls -la
+
+      # 6. What is installed on the runner?
+      - name: Show tools
+        run: |
+          uname -a
+          docker --version
+          java -version
+          psql --version
