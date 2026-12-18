@@ -1,0 +1,22 @@
+# Workflow name, shown in the Actions tab
+name: Bye-bye CI
+
+# Events that trigger the workflow
+on:
+  workflow_call:    # Run bye another job from another file
+
+jobs:
+
+  goodbye:
+  
+    name: Say goodbye
+    runs-on: ubuntu-latest
+    
+    steps:
+    
+      - name: Signal ok
+        run echo "Hello launched me !"
+        
+      - name: Bye
+        run: echo "Goodbye, hello job is done."
+  

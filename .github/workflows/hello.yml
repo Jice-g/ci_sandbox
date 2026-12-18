@@ -3,19 +3,11 @@ name: Hello CI
 
 # Events that trigger the workflow
 on:
-  push:                 # every push, on any branch
+  push:                # every push, on any branch
   workflow_dispatch:    # adds a "Run workflow" button in the Actions tab
 
 jobs:
 
-  goodbye:
-    name: Say goodbye
-    runs-on: ubuntu-latest
-    # needs: hello          # wait for "hello" to succeed
-    steps:
-      - name: Bye
-        run: echo "Goodbye, hello job is done."
-        
   hello:                          # job id (free name, no spaces)
     name: Say hello               # label shown in the UI
     runs-on: ubuntu-latest        # GitHub-hosted Linux runner
@@ -52,3 +44,8 @@ jobs:
           docker --version
           java -version
           psql --version
+      
+      # 7. Say good bye using bye.yml
+      - name: Say Goodbye
+        uses: .github/workflows/bye.yml
+        
