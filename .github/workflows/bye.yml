@@ -15,7 +15,7 @@ jobs:
     steps:
     
       - name: Signal ok
-        run echo "Hello launched me !"
+        run: echo "Hello launched me !"
         
       - name: Bye
         run: echo "Goodbye, hello job is done."
