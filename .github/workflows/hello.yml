@@ -11,7 +11,7 @@ jobs:
   goodbye:
     name: Say goodbye
     runs-on: ubuntu-latest
-    needs: hello          # wait for "hello" to succeed
+    # needs: hello          # wait for "hello" to succeed
     steps:
       - name: Bye
         run: echo "Goodbye, hello job is done."
