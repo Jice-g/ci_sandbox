@@ -1,29 +1,28 @@
-# Exercice : rédaction de fichier yml
+# Exercise: writing a workflow file
+name: Exercice Exemple 1
 
-name : Exercice Exemple 1
-
-  # Les triggers
+# Triggers
 on:
-push
-pull_request
-workflow_dispatch
+  push:
+  pull_request:
+  workflow_dispatch:
 
 jobs:
-first_job
-name : Mon premier Job
-runs_on: Ubuntu-latest
+  first_job:
+    name: Mon premier Job
+    runs-on: ubuntu-latest
 
-  step:
-# Premiere étape du job
-    name: Checkout the repo
-    uses: action/checkout@v6
-  
-# Deuxième étape du job
-    name: The Front end list
-    run: ls -a ./frontend
-  
-# Lance le front-end test 1
-    name: Launch frontend
-    run: ./frontend/test/test_1.sh
+    steps:
+      # Step 1: get the repository code
+      - name: Checkout the repo
+        uses: actions/checkout@v6
+
+      # Step 2: list the front-end folder
+      - name: The Front end list
+        run: ls -a ./frontend
+
+      # Step 3: run front-end test 1
+      - name: Launch frontend test
+        run: bash ./frontend/test/test_1.sh
 
 
