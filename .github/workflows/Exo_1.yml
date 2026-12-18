@@ -1,0 +1,29 @@
+# Exercice : rédaction de fichier yml
+
+name : Exercice Exemple 1
+
+  # Les triggers
+on:
+push
+pull_request
+workflow_dispatch
+
+jobs:
+first_job
+name : Mon premier Job
+runs_on: Ubuntu-latest
+
+  step:
+# Premiere étape du job
+    name: Checkout the repo
+    uses: action/checkout@v6
+  
+# Deuxième étape du job
+    name: The Front end list
+    run: ls -a ./frontend
+  
+# Lance le front-end test 1
+    name: Launch frontend
+    run: ./frontend/test/test_1.sh
+
+
