@@ -4,6 +4,8 @@ name: Hello CI
 # Events that trigger the workflow
 on:
   push:                # every push, on any branch
+    paths:
+      - "db/migration"
   workflow_dispatch:    # adds a "Run workflow" button in the Actions tab
 
 jobs:
