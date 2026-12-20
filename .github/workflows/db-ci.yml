@@ -1,0 +1,65 @@
+# ------------------------------------------------------------------
+# Database CI: apply Flyway migrations on a fresh PostgreSQL 18
+# -------------------------------------------------------------------
+
+name: Database CI
+
+on:
+  push:
+    paths:                  # le push ne concerne que ce qui suit :
+        - "db/migration"
+        - ".github/db-ci.yml"
+
+  pull_request:
+    branch: [main]          # uniquement sur la branche main
+
+    # on ajoute une option de déclenchement manuel :
+  workflow_dispatch
+
+jobs:
+  pg_migrate
+    name: Flyway migrate on PostgrSQL18
+    runs-on: unbuntu:latest
+
+# Lancement du service de base de données
+  services:
+    postgres:
+      image: postgres:18
+      env:
+        POSTGRES_USER: test
+        POSTGRES_DB: user_roles
+        POSTGRES_PASSWORD: abcd
+      ports:
+        - 5432:5432
+      options: >-
+        - health_cmd: "pg_isready -U test -d user_roles" 
+        - health_interval 5s
+        - health-timeout 10s
+        - health_retries 10
+
+# Paramétrage de la connexion du client
+  env:
+    PGHOST:localhost
+    PGUSER:test
+    PGPASSWORD:abcd
+    PGDATABSE:user_roles
+
+  steps:
+    - name: Checkout files
+      uses: actions/checkout@v6
+    
+    - name: Apply Flyway migration
+      run: |
+        docker run --rm -- network host \
+        -v "$GITHUB_WORKSPACE/db/migration:/flyway/sql" flyway/flyway:12  \
+        -url:jdbc:postgresql://localhost:5432/intraverse -user=test -password=abcd -locations=filesystem:/flyway/sql  \
+        migrate
+    
+    - name: Flyway Migration Hystory
+      run: psql -c "SELECT * FROM flyway_schema_hystory ORDER BY installed_rank;"    
+
+    - name: List tables
+      psql -c "\dt"
+    
+        
+
